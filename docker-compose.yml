@@ -1,0 +1,9 @@
+services:
+  myweather:
+    build: .
+    ports:
+      - "5001:5000"
+    environment:
+      # Recommended: set this to your email or GitHub repo URL.
+      # NOAA/NWS requests ask for a descriptive User-Agent.
+      - USER_AGENT_CONTACT=${USER_AGENT_CONTACT:-}

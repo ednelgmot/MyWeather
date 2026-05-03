@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>MyWeather</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}" />
+  </head>
+  <body>
+    <main class="page">
+      <header class="header">
+        <div class="brand">
+          <div class="brandMark" aria-hidden="true">MW</div>
+          <div>
+            <h1 class="title">MyWeather</h1>
+            <p class="subtitle">Local demo using NOAA/NWS weather data</p>
+          </div>
+        </div>
+      </header>
+
+      <section class="card hero">
+        <div class="heroTop">
+          <div>
+            <h2 class="heroTitle">Get your forecast</h2>
+            <p class="heroText">
+              We’ll use your browser location to fetch weather. If that’s not available, enter a US ZIP
+              code.
+            </p>
+          </div>
+          <div class="heroActions">
+            <button id="btnUseLocation" class="btn primary" type="button">Use my location</button>
+          </div>
+        </div>
+
+        <form id="zipForm" class="zipForm" autocomplete="on">
+          <label class="field">
+            <span class="label">ZIP code</span>
+            <input
+              id="zipInput"
+              class="input"
+              inputmode="numeric"
+              pattern="[0-9]{5}(-[0-9]{4})?"
+              maxlength="10"
+              placeholder="e.g. 90210"
+              aria-describedby="zipHelp"
+            />
+          </label>
+          <button class="btn" type="submit">Search</button>
+          <div id="zipHelp" class="help">US ZIP (5 digits). ZIP+4 is also accepted.</div>
+        </form>
+
+        <div id="status" class="status" role="status" aria-live="polite"></div>
+      </section>
+
+      <section class="grid">
+        <section class="card" aria-label="Current conditions">
+          <div class="cardHeader">
+            <h2 class="cardTitle">Current</h2>
+            <div id="locationLine" class="muted"></div>
+          </div>
+          <div id="current" class="current">
+            <div class="placeholder">Fetch weather to see conditions.</div>
+          </div>
+        </section>
+
+        <section class="card" aria-label="Forecast">
+          <div class="cardHeader">
+            <h2 class="cardTitle">Forecast</h2>
+            <div id="updatedLine" class="muted"></div>
+          </div>
+          <div id="forecast" class="forecast">
+            <div class="placeholder">Forecast will appear here.</div>
+          </div>
+        </section>
+      </section>
+
+      <footer class="footer">
+        <div class="muted">
+          Data: NOAA/NWS via <a href="https://api.weather.gov/" target="_blank" rel="noreferrer">api.weather.gov</a>
+        </div>
+      </footer>
+    </main>
+
+    <script defer src="{{ url_for('static', filename='js/app.js') }}"></script>
+  </body>
+</html>
